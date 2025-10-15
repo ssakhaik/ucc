@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    .box {
+      background: #fff;
+      padding: 35px 40px;
+      border-radius: 16px;
+      width: 400px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h3 {
+      color: #5a67d8;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"], input[readonly] {
+      width: calc(100% - 24px);
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 6px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+      width: 70px;
+    }
+
+    button:hover {
+      background: #5a67d8;
+      transform: scale(1.05);
+    }
+
+    button.clear {
+      background: #e53e3e;
+    }
+
+    button.clear:hover {
+      background: #c53030;
+    }
+
+    #hasil {
+      background: #f8f9ff;
+      font-weight: bold;
+      color: #4c51bf;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>🧮 Kalkulator Sederhana</h3>
+    <hr>
+
+    <p>Masukkan Angka Pertama:</p>
+    <input type="number" id="a" placeholder="Contoh: 12">
+
+    <p>Masukkan Angka Kedua:</p>
+    <input type="number" id="b" placeholder="Contoh: 8">
+
+    <hr>
+    <div class="btns">
+      <button onclick="hitung('+')">+</button>
+      <button onclick="hitung('-')">−</button>
+      <button onclick="hitung('*')">×</button>
+      <button onclick="hitung('/')">÷</button>
+      <button class="clear" onclick="hapus()">C</button>
+    </div>
+
+    <hr>
+    <p>Hasil:</p>
+    <input type="text" id="hasil" readonly placeholder="0">
+  </div>
+
+  <script>
+    function hitung(op) {
+      const a = Number(document.getElementById('a').value);
+      const b = Number(document.getElementById('b').value);
+      let hasil = '';
+
+      if (isNaN(a) || isNaN(b)) {
+        hasil = 'Masukkan angka dengan benar!';
+      } else {
+        switch (op) {
+          case '+': hasil = a + b; break;
+          case '-': hasil = a - b; break;
+          case '*': hasil = a * b; break;
+          case '/': hasil = b !== 0 ? (a / b).toFixed(2) : 'Tidak bisa dibagi 0'; break;
+        }
+      }
+
+      document.getElementById('hasil').value = hasil;
+    }
+
+    function hapus() {
+      document.getElementById('a').value = '';
+      document.getElementById('b').value = '';
+      document.getElementById('hasil').value = '';
+    }
+  </script>
+
+</body>
+</html>

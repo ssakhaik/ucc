@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Interaktif</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 400px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 15px; }
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .add-btn {
+      background: #1abc9c;
+      color: white;
+    }
+    .add-btn:hover { background: #16a085; }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+    li {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+    .done {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .btn-group button {
+      margin-left: 5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+    }
+    .edit { background: #3498db; }
+    .done-btn { background: #2ecc71; }
+    .undo { background: #f1c40f; color: #222; }
+    .delete { background: #e74c3c; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 To-Do List Interaktif</h2>
+
+    <div class="input-row">
+      <input type="text" id="tugas" placeholder="Tambah tugas baru...">
+      <button class="add-btn" onclick="tambahTugas()">Tambah</button>
+    </div>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    // Fungsi utama untuk menambah tugas
+    function tambahTugas() {
+      const input = document.getElementById('tugas');
+      const list = document.getElementById('list');
+      const text = input.value.trim();
+
+      if (!text) return alert('Masukkan tugas!');
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="task">${text}</span>
+        <div class="btn-group">
+          <button class="edit" onclick="editTugas(this)">Edit</button>
+          <button class="done-btn" onclick="selesaiTugas(this)">Done</button>
+          <button class="undo" onclick="undoTugas(this)">Undo</button>
+          <button class="delete" onclick="hapusTugas(this)">Hapus</button>
+        </div>
+      `;
+      list.appendChild(li);
+      input.value = '';
+    }
+
+    // Menandai tugas selesai
+    function selesaiTugas(el) {
+      const item = el.closest('li');
+      item.querySelector('.task').classList.add('done');
+    }
+
+    // Undo status selesai
+    function undoTugas(el) {
+      const item = el.closest('li');
+      item.querySelector('.task').classList.remove('done');
+    }
+
+    // Edit tugas
+    function editTugas(el) {
+      const item = el.closest('li');
+      const span = item.querySelector('.task');
+      const teksBaru = prompt('Edit tugas:', span.textContent);
+      if (teksBaru !== null && teksBaru.trim() !== '') {
+        span.textContent = teksBaru;
+      }
+    }
+
+    // Hapus tugas
+    function hapusTugas(el) {
+      el.closest('li').remove();
+    }
+  </script>
+</body>
+</html>
